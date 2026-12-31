@@ -18,6 +18,6 @@ The page is `src/pages/index.astro`; styles are in `src/styles/main.css`; the Wo
 
 # Gotchas
 
-- Every push to `main` publishes to Cloudflare Workers with `cf deploy`; pull requests run the lint and format checks, a build and a deploy dry run, then publish a Worker Preview named `pr-<number>` that is deleted when the pull request closes (`.github/workflows/pullRequestWorkflow.yml`). Previews never touch the live domains. Don't push without asking.
+- Every push to `main` publishes to Cloudflare Workers with `cf deploy`; pull requests run the lint and format checks and a build, then publish that build as a Worker Preview named `pr-<number>` that is deleted when the pull request closes (`.github/workflows/pullRequestWorkflow.yml`). `CLOUDFLARE_PREVIEW_BUILD=true` makes a build for a preview, which `cf deploy` rejects; `cf previews deploy --prebuilt` rejects any other build. Forks and Dependabot get a normal build and a deploy dry run instead of a preview. Previews never touch the live domains. Don't push without asking.
 - Node is pinned to 26.15.1 in `package.json` and every job of both workflows in `.github/workflows/`; update them together. pnpm is pinned by `packageManager` in `package.json`, which CI reads too.
 - pnpm settings live in `pnpm-workspace.yaml`, not `.npmrc`. A dependency's install script only runs if it is listed under `allowBuilds`; otherwise the install fails.

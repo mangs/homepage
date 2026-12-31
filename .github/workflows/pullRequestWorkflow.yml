@@ -14,6 +14,8 @@ jobs:
   build:
     if: github.event.action != 'closed'
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_PREVIEW_BUILD: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -28,8 +30,17 @@ jobs:
       - run: pnpm run check:formatting
       - run: pnpm run build
       - run: pnpm exec cf deploy --prebuilt --dry-run
+        if: env.CLOUDFLARE_PREVIEW_BUILD == 'false'
         env:
           CF_SEND_TELEMETRY: "false"
+      - uses: actions/upload-artifact@v7
+        if: env.CLOUDFLARE_PREVIEW_BUILD == 'true'
+        with:
+          name: build-output
+          path: .cloudflare/output
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
 
   preview:
     needs: build
@@ -50,11 +61,14 @@ jobs:
           cache: true
           install: false
       - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: build-output
+          path: .cloudflare/output
       - name: Publish the preview
         id: publish
-        # This runs its own build, because cf only accepts builds made for a preview.
         run: |
-          url=$(pnpm exec cf previews deploy --preview-name "pr-${{ github.event.number }}" | jq -er '.preview_urls[0]')
+          url=$(pnpm exec cf previews deploy --prebuilt --preview-name "pr-${{ github.event.number }}" | jq -er '.preview_urls[0]')
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
         env:
