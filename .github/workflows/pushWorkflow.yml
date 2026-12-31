@@ -16,7 +16,9 @@ jobs:
       - uses: pnpm/setup@v3
         with:
           cache: true
-          require-lockfile: true
+          install: false
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - name: Publish to Cloudflare Workers
         run: pnpm exec cf deploy --prebuilt
