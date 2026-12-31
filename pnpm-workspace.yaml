@@ -1,4 +1,8 @@
 # Install scripts are blocked unless listed here.
 allowBuilds:
   workerd: true
+# Tools run with `pnx <tool>@catalog:`; package.json uses the same versions.
+catalog:
+  cf: 1.4.0
+  prettier: 2.8.7
 saveExact: true

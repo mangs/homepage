@@ -20,7 +20,7 @@ jobs:
           require-lockfile: true
       - run: pnpm run build
       - name: Publish to Cloudflare Workers
-        run: pnpm exec cf deploy --prebuilt
+        run: pnx cf@catalog: deploy --prebuilt
         env:
           CF_SEND_TELEMETRY: "false"
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

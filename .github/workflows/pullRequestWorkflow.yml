@@ -25,7 +25,7 @@ jobs:
           cache: true
           require-lockfile: true
       - run: pnpm run build
-      - run: pnpm exec cf deploy --prebuilt --dry-run
+      - run: pnx cf@catalog: deploy --prebuilt --dry-run
         env:
           CF_SEND_TELEMETRY: "false"
 
@@ -52,7 +52,7 @@ jobs:
         id: publish
         # This runs its own build, because cf only accepts builds made for a preview.
         run: |
-          url=$(pnpm exec cf previews deploy --preview-name "pr-${{ github.event.number }}" | jq -er '.preview_urls[0]')
+          url=$(pnx cf@catalog: previews deploy --preview-name "pr-${{ github.event.number }}" | jq -er '.preview_urls[0]')
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
         env:
@@ -75,7 +75,7 @@ jobs:
         with:
           cache: true
           require-lockfile: true
-      - run: pnpm exec cf previews delete "pr-${{ github.event.number }}" --worker homepage --force
+      - run: pnx cf@catalog: previews delete "pr-${{ github.event.number }}" --worker homepage --force
         env:
           CF_SEND_TELEMETRY: "false"
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
