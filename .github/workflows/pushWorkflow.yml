@@ -12,17 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "18.16.0"
+          node-version: "24.24.0"
           registry-url: https://npm.pkg.github.com
       - id: super-cache
         uses: mangs/super-cache-action@v3
       - if: steps.super-cache.outputs.cache-hit != 'true'
         run: npm ci
       - run: npm run build
-      # Wrangler needs a newer Node version than the site's build does
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
