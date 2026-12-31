@@ -9,8 +9,8 @@ jobs:
       contents: read
       deployments: write
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "18.16.0"
           registry-url: https://npm.pkg.github.com
@@ -19,11 +19,15 @@ jobs:
       - if: steps.super-cache.outputs.cache-hit != 'true'
         run: npm ci
       - run: npm run build
+      # Wrangler needs a newer Node version than the site's build does
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - name: Publish to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: ${{ secrets.CLOUDFLARE_PAGES_PROJECT_NAME }}
-          directory: dist
+          command: pages deploy dist --project-name=${{ secrets.CLOUDFLARE_PAGES_PROJECT_NAME }}
+          wranglerVersion: "4.177.0"
           gitHubToken: ${{ secrets.GITHUB_TOKEN }} # Optional: Enable this if you want to have GitHub Deployments triggered
