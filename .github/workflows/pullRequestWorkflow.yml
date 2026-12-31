@@ -12,3 +12,6 @@ jobs:
           node-version: "24.24.0"
       - run: npm ci
       - run: npm run build
+      - run: npx cf deploy --prebuilt --dry-run
+        env:
+          CF_SEND_TELEMETRY: "false"

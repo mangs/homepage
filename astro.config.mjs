@@ -3,6 +3,8 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
-  adapter: cloudflare(),
+  // No sessions or image transforms yet, so skip the KV and Images bindings they would create.
+  adapter: cloudflare({ imageService: 'passthrough' }),
   output: 'server',
+  session: false,
 });
