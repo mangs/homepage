@@ -15,8 +15,7 @@
     "astro": "astro",
     "check:formatting": "oxfmt --check",
     "format:code": "oxfmt",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix"
+    "lint:typescript": "oxlint"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.1",
