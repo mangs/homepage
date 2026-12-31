@@ -13,8 +13,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "format": "oxfmt --check",
-    "format:fix": "oxfmt",
+    "check:formatting": "oxfmt --check",
+    "format:code": "oxfmt",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix"
   },

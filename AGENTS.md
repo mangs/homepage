@@ -9,7 +9,7 @@ The page is `src/pages/index.astro`; styles are in `src/styles/main.css`; the Wo
 - Dev server: `pnpm start`
 - Build: `pnpm run build` (run before finishing a change; there are no tests)
 - Lint: `pnpm run lint` to check, `pnpm run lint:fix` to fix (oxlint)
-- Format: `pnpm run format` to check, `pnpm run format:fix` to fix (oxfmt)
+- Format: `pnpm run check:formatting` to check, `pnpm run format:code` to fix (oxfmt)
 
 # Code Style
 

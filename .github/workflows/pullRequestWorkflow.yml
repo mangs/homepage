@@ -24,7 +24,7 @@ jobs:
           cache: true
           require-lockfile: true
       - run: pnpm run lint
-      - run: pnpm run format
+      - run: pnpm run check:formatting
       - run: pnpm run build
       - run: pnpm exec cf deploy --prebuilt --dry-run
         env:
