@@ -4,9 +4,9 @@
   "author": "Eric L. Goldstein <mangs@github>",
   "description": "mah homepage",
   "engines": {
-    "node": "18.16.0"
+    "node": "24.24.0"
   },
-  "packageManager": "npm@9.5.1",
+  "packageManager": "npm@11.21.3",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
