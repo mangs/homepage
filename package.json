@@ -4,7 +4,7 @@
   "author": "Eric L. Goldstein <mangs@github>",
   "description": "mah homepage",
   "engines": {
-    "node": "24.24.0"
+    "node": "26.15.1"
   },
   "packageManager": "npm@11.21.3",
   "scripts": {
