@@ -10,5 +10,11 @@ export default defineConfig({
     domains: ['www.ericgoldstein.org', 'ericgoldstein.org'],
     // Adding a domain turns the workers.dev address off by default; keep it for checking deploys.
     workersDev: true,
+    // Record every request: logs, traces, and errors grouped into Issues.
+    observability: {
+      logs: { enabled: true, headSamplingRate: 1, invocationLogs: true, persist: true },
+      traces: { enabled: true, headSamplingRate: 1, persist: true },
+      issues: { enabled: true },
+    },
   },
 });
