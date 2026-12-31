@@ -23,8 +23,7 @@ jobs:
         with:
           cache: true
           install: false
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - run: pnpm run lint:typescript
       - run: pnpm run check:formatting
       - run: pnpm run build
@@ -50,8 +49,7 @@ jobs:
         with:
           cache: true
           install: false
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - name: Publish the preview
         id: publish
         # This runs its own build, because cf only accepts builds made for a preview.
@@ -78,8 +76,7 @@ jobs:
         with:
           cache: true
           install: false
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - run: pnpm exec cf previews delete "pr-${{ github.event.number }}" --worker homepage --force
         env:
           CF_SEND_TELEMETRY: "false"
