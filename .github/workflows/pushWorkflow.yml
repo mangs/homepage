@@ -9,14 +9,16 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "26.15.1"
-          registry-url: https://npm.pkg.github.com
       - uses: pnpm/setup@v3
         with:
           cache: true
-          require-lockfile: true
+          install: false
+      - uses: actions/setup-node@v7
+        with:
+          cache: pnpm
+          node-version: "26.15.1"
+          registry-url: https://npm.pkg.github.com
+      - run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - name: Publish to Cloudflare Workers
         run: pnpm exec cf deploy --prebuilt
