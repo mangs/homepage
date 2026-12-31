@@ -19,9 +19,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "26.15.1"
-      - run: npm ci
-      - run: npm run build
-      - run: npx cf deploy --prebuilt --dry-run
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          require-lockfile: true
+      - run: pnpm run build
+      - run: pnpm exec cf deploy --prebuilt --dry-run
         env:
           CF_SEND_TELEMETRY: "false"
 
@@ -39,12 +42,15 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "26.15.1"
-      - run: npm ci
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          require-lockfile: true
       - name: Publish the preview
         id: publish
         # This runs its own build, because cf only accepts builds made for a preview.
         run: |
-          url=$(npx cf previews deploy --preview-name "pr-${{ github.event.number }}" | jq -er '.preview_urls[0]')
+          url=$(pnpm exec cf previews deploy --preview-name "pr-${{ github.event.number }}" | jq -er '.preview_urls[0]')
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
         env:
@@ -62,8 +68,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "26.15.1"
-      - run: npm ci
-      - run: npx cf previews delete "pr-${{ github.event.number }}" --worker homepage --force
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          require-lockfile: true
+      - run: pnpm exec cf previews delete "pr-${{ github.event.number }}" --worker homepage --force
         env:
           CF_SEND_TELEMETRY: "false"
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

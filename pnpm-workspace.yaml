@@ -1,0 +1,5 @@
+# Install scripts are blocked unless listed here.
+allowBuilds:
+  workerd: true
+engineStrict: true
+saveExact: true
