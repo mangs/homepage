@@ -1,7 +1,7 @@
 # Project
 
-Eric's personal homepage: a single-page Astro 2 site, server-rendered with the Cloudflare adapter.
-The page is `src/pages/index.astro`; styles are in `src/styles/main.css`.
+Eric's personal homepage: a single-page Astro 7 site, server-rendered on Cloudflare Workers with the Cloudflare adapter.
+The page is `src/pages/index.astro`; styles are in `src/styles/main.css`; the Worker is configured in `cloudflare.config.ts`.
 
 # Commands
 
@@ -17,5 +17,5 @@ The page is `src/pages/index.astro`; styles are in `src/styles/main.css`.
 
 # Gotchas
 
-- Every push to `main` publishes to Cloudflare Pages; pull requests only run a build check (`.github/workflows/pullRequestWorkflow.yml`). Don't push without asking.
+- Every push to `main` publishes to Cloudflare Workers with `cf deploy`; pull requests only run a build and a deploy dry run (`.github/workflows/pullRequestWorkflow.yml`). Don't push without asking.
 - Node is pinned to 24.24.0 in `package.json` and both workflows in `.github/workflows/`; update them together. npm is pinned to 11.21.3 by `packageManager` in `package.json`; CI uses the copy bundled with Node, so keep the two in step.
