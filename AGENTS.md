@@ -8,8 +8,8 @@ The page is `src/pages/index.astro`; styles are in `src/styles/main.css`; the Wo
 - Install: `pnpm install --frozen-lockfile`
 - Dev server: `pnpm start`
 - Build: `pnpm run build` (run before finishing a change; there are no tests)
-- Lint: `pnpm run lint:check` to check, `pnpm run lint:fix` to fix (oxlint)
-- Format: `pnpm run format:check` to check, `pnpm run format:fix` to fix (oxfmt)
+- Lint: `pnpm run lint` to check, `pnpm run lint:fix` to fix (oxlint)
+- Format: `pnpm run format` to check, `pnpm run format:fix` to fix (oxfmt)
 
 # Code Style
 
