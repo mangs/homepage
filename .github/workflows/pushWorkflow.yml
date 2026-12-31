@@ -13,7 +13,6 @@ jobs:
         with:
           node-version: "26.15.1"
           registry-url: https://npm.pkg.github.com
-      # Installs the pnpm version pinned in package.json, then the locked dependencies.
       - uses: pnpm/setup@v3
         with:
           cache: true
