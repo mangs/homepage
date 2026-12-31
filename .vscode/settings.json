@@ -1,6 +1,5 @@
 {
   "[astro]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "prettier.documentSelectors": ["**/*.astro"]
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  }
 }

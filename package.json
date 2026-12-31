@@ -12,7 +12,10 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:formatting": "oxfmt --check",
+    "format:code": "oxfmt",
+    "lint:typescript": "oxlint"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.1",
@@ -20,6 +23,7 @@
   },
   "devDependencies": {
     "cf": "1.4.0",
-    "prettier": "2.8.7"
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0"
   }
 }

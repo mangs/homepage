@@ -1,16 +1,15 @@
 {
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "arrowParens": "always",
   "bracketSameLine": false,
   "bracketSpacing": true,
   "embeddedLanguageFormatting": "auto",
   "endOfLine": "lf",
   "htmlWhitespaceSensitivity": "css",
-  "insertPragma": false,
   "jsxSingleQuote": false,
   "printWidth": 100,
   "proseWrap": "preserve",
   "quoteProps": "as-needed",
-  "requirePragma": false,
   "semi": true,
   "singleAttributePerLine": false,
   "singleQuote": false,
@@ -18,10 +17,10 @@
   "trailingComma": "all",
   "useTabs": false,
   "vueIndentScriptAndStyle": false,
-
+  "sortPackageJson": false,
   "overrides": [
     {
-      "files": "*.{cjs,js,jsx,mjs,mts,ts,tsx}",
+      "files": ["*.{cjs,js,jsx,mjs,mts,ts,tsx}"],
       "options": {
         "singleQuote": true
       }
