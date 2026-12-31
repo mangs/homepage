@@ -7,12 +7,13 @@ The page is `src/pages/index.astro`; styles are in `src/styles/main.css`; the Wo
 
 - Install: `pnpm install --frozen-lockfile`
 - Dev server: `pnpm start`
-- Build: `pnpm run build` (run before finishing a change; there are no tests or lint script)
-- Format: `pnpm exec prettier --write <files>`
+- Build: `pnpm run build` (run before finishing a change; there are no tests)
+- Lint: `pnpm run lint:check` to check, `pnpm run lint:fix` to fix (oxlint)
+- Format: `pnpm run format:check` to check, `pnpm run format:fix` to fix (oxfmt)
 
 # Code Style
 
-- Follow `.prettierrc.json`
+- Follow `.oxfmtrc.json` and `.oxlintrc.json`
 - Prefer named exports, except where Astro requires a default (e.g. `astro.config.mjs`)
 
 # Gotchas
