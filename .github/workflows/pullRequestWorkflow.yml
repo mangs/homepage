@@ -16,15 +16,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Installs the pnpm version pinned in package.json.
+      # Installs only pnpm, which super-cache needs; dependencies are installed below if they aren't cached.
       - uses: pnpm/setup@v3
         with:
           install: false
       - uses: actions/setup-node@v7
         with:
           node-version: "26.15.1"
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          registry-url: https://npm.pkg.github.com
+      - id: super-cache
+        uses: mangs/super-cache-action@v3
+        with:
+          package-manager: pnpm
+      - if: steps.super-cache.outputs.cache-hit != 'true'
+        uses: pnpm/setup@v3
+        with:
+          require-lockfile: true
       - run: pnpm run build
       - run: pnpm exec cf deploy --prebuilt --dry-run
         env:
@@ -41,15 +48,14 @@ jobs:
       url: ${{ steps.publish.outputs.url }}
     steps:
       - uses: actions/checkout@v7
-      # Installs the pnpm version pinned in package.json.
-      - uses: pnpm/setup@v3
-        with:
-          install: false
       - uses: actions/setup-node@v7
         with:
           node-version: "26.15.1"
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      # Installs the pnpm version pinned in package.json, then the locked dependencies.
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          require-lockfile: true
       - name: Publish the preview
         id: publish
         # This runs its own build, because cf only accepts builds made for a preview.
@@ -69,15 +75,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      # Installs the pnpm version pinned in package.json.
-      - uses: pnpm/setup@v3
-        with:
-          install: false
       - uses: actions/setup-node@v7
         with:
           node-version: "26.15.1"
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      # Installs the pnpm version pinned in package.json, then the locked dependencies.
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          require-lockfile: true
       - run: pnpm exec cf previews delete "pr-${{ github.event.number }}" --worker homepage --force
         env:
           CF_SEND_TELEMETRY: "false"
